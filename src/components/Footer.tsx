@@ -68,6 +68,7 @@ const Footer: React.FC = () => {
               <li><a href="#home" className="hover:text-white transition-colors">Home</a></li>
               <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>
               <li><a href="#portfolio" className="hover:text-white transition-colors">Portfolio</a></li>
+              <li><a href="#certification" className="hover:text-white transition-colors">Accreditation (CAC)</a></li>
               <li><a href="#contact" className="hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
@@ -84,10 +85,19 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="pt-24 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-8">
-          <p className="text-[10px] text-architecture-silver/40 uppercase tracking-widest">
-            © 2026 JR Design and Build. All Rights Reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+            <p className="text-[10px] text-architecture-silver/40 uppercase tracking-widest">
+              © 2026 JR Design and Build Ltd. All Rights Reserved.
+            </p>
+            <span className="hidden sm:inline text-white/20">•</span>
+            <span className="text-[10px] font-mono text-architecture-gold/80 tracking-wider">
+              CAC RC: 9743120 | TIN: 2622408158474
+            </span>
+          </div>
           <div className="flex gap-8">
+            <a href="#certification" className="text-[10px] text-architecture-silver/60 hover:text-architecture-gold uppercase tracking-widest transition-colors">
+              CAC Verification
+            </a>
             <span className="text-[10px] text-architecture-silver/40 uppercase tracking-widest">Privacy Policy</span>
             <span className="text-[10px] text-architecture-silver/40 uppercase tracking-widest">Terms of Service</span>
           </div>

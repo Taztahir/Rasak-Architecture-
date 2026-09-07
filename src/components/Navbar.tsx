@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Home, Briefcase, Image as ImageIcon, Phone } from 'lucide-react';
+import { Menu, X, Home, Briefcase, Image as ImageIcon, Phone, ShieldCheck } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '../assets/Logo2.PNG';
 
@@ -31,6 +31,7 @@ const Navbar: React.FC = () => {
     { name: 'Home', href: '#home', icon: <Home size={18} /> },
     { name: 'Services', href: '#services', icon: <Briefcase size={18} /> },
     { name: 'Portfolio', href: '#portfolio', icon: <ImageIcon size={18} /> },
+    { name: 'Accreditation', href: '#certification', icon: <ShieldCheck size={18} /> },
     { name: 'Contact', href: '#contact', icon: <Phone size={18} /> },
   ];
 

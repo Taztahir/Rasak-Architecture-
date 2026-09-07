@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import Services from './components/Services';
 import VideoShowcase from './components/VideoShowcase';
 import Portfolio from './components/Portfolio';
+import Certification from './components/Certification';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -22,6 +23,7 @@ const App: React.FC = () => {
           <Services />
           <VideoShowcase />
           <Portfolio />
+          <Certification />
           <Contact />
         </main>
         <Footer />
