@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ShieldCheck, ZoomIn, X, FileCheck, Award } from 'lucide-react';
+import { ShieldCheck, ZoomIn, X, FileCheck, Award, ArrowRight } from 'lucide-react';
 import CacImage from '../assets/Cac.png';
 
 const Certification: React.FC = () => {
@@ -32,40 +32,40 @@ const Certification: React.FC = () => {
     {
       label: 'Registered Entity',
       value: 'JR DESIGN AND BUILD LTD',
-      description: 'Duly registered private company limited by shares'
+      detail: 'Private Company Limited by Shares'
     },
     {
-      label: 'Registration Number (RC)',
+      label: 'Company RC Number',
       value: 'RC 9743120',
-      description: 'Official registration with the Corporate Affairs Commission'
+      detail: 'Corporate Affairs Commission'
     },
     {
-      label: 'Tax Identification Number (TIN)',
+      label: 'Tax Identification (TIN)',
       value: '2622408158474',
-      description: 'Statutory federal tax identification & compliance'
+      detail: 'Federal Republic of Nigeria'
     },
     {
-      label: 'Governing Legislation',
+      label: 'Statutory Act',
       value: 'CAMA 2020',
-      description: 'Companies and Allied Matters Act 2020, Federal Republic of Nigeria'
+      detail: 'Companies & Allied Matters Act'
     }
   ];
 
   const trustHighlights = [
     {
       icon: <ShieldCheck className="w-5 h-5 text-architecture-gold" />,
-      title: 'Legally Incorporated & Certified',
-      detail: 'Officially registered with the Corporate Affairs Commission (CAC) under the laws of Nigeria.'
+      title: 'Full Corporate Incorporation',
+      detail: 'Officially certified by the Registrar-General under the Companies and Allied Matters Act 2020.'
     },
     {
       icon: <FileCheck className="w-5 h-5 text-architecture-gold" />,
-      title: 'Authorized Documentation & Title Processing',
-      detail: 'Legitimate corporate capacity to execute land documentation, survey plans, and architectural approvals.'
+      title: 'Authorized Land Documentation',
+      detail: 'Legal authority to facilitate title searches, survey plans, C of O processing, and municipal permits.'
     },
     {
       icon: <Award className="w-5 h-5 text-architecture-gold" />,
-      title: 'Guaranteed Client Security',
-      detail: 'Transparency, legal accountability, and contractual integrity for every construction and design project.'
+      title: 'Guaranteed Client Protection',
+      detail: 'Every design contract and construction milestone is legally binding with total corporate transparency.'
     }
   ];
 
@@ -73,10 +73,10 @@ const Certification: React.FC = () => {
     <section
       id="certification"
       className="bg-architecture-offwhite py-48 md:py-64 relative overflow-hidden border-t border-b border-architecture-silver/10"
-      aria-label="CAC Certification and Accreditation"
+      aria-label="Accreditation and Legal Certification"
     >
-      {/* Decorative Technical Background Elements */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
+      {/* Background Architectural Grid Lines */}
+      <div className="absolute inset-0 opacity-[0.02] pointer-events-none">
         <div className="absolute top-0 left-1/3 w-[1px] h-full bg-architecture-charcoal" />
         <div className="absolute top-0 right-1/3 w-[1px] h-full bg-architecture-charcoal" />
       </div>
@@ -93,14 +93,14 @@ const Certification: React.FC = () => {
           >
             <div className="flex items-center gap-4 mb-4">
               <span className="text-architecture-gold font-display font-medium tracking-[0.4em] uppercase text-xs">
-                03 / Accreditation &amp; Trust
+                03 / Accreditation
               </span>
               <div className="w-12 h-[1px] bg-architecture-gold/30" />
             </div>
             <h2 className="text-3xl md:text-5xl lg:text-6xl font-black uppercase tracking-tighter font-display leading-[1.0] text-architecture-charcoal">
-              Certified Excellence, <br />
+              Corporate Accreditation &amp; <br />
               <span className="text-architecture-gold italic font-display font-light normal-case">
-                Legally Protected.
+                Legal Verification.
               </span>
             </h2>
           </motion.div>
@@ -113,149 +113,141 @@ const Certification: React.FC = () => {
             className="lg:max-w-sm"
           >
             <p className="text-sm text-architecture-charcoal/60 leading-relaxed font-sans">
-              Confidence is the foundation of every structure we build. JR DESIGN AND BUILD LTD is a fully accredited, corporate-registered architecture and construction firm in Nigeria.
+              Peace of mind is foundational to every structure we design and build. JR DESIGN AND BUILD LTD is a legally incorporated architectural and construction practice in Nigeria.
             </p>
           </motion.div>
         </div>
 
-        {/* Main Content Grid: Interactive Certificate Display + Trust Details */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
+        {/* Balanced 2-Column Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
-          {/* Left Column: Certificate Showcase Card */}
+          {/* Left Column: Clean Certificate Showcase */}
           <motion.div
-            initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -30 }}
+            initial={{ opacity: 0, x: shouldReduceMotion ? 0 : -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
             className="lg:col-span-5 flex justify-center"
           >
-            <figure className="relative group w-full max-w-md">
-              {/* Architectural Framing Accents */}
-              <div className="absolute -top-3 -left-3 w-8 h-8 border-t-2 border-l-2 border-architecture-gold pointer-events-none z-20" />
-              <div className="absolute -bottom-3 -right-3 w-8 h-8 border-b-2 border-r-2 border-architecture-gold pointer-events-none z-20" />
-
-              <div className="relative bg-white p-6 shadow-xl border border-architecture-silver/20 overflow-hidden">
-                {/* Official Verification Ribbon */}
-                <div className="flex items-center justify-between pb-4 mb-4 border-b border-architecture-silver/15">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-architecture-charcoal/70 font-semibold">
-                      CAC Verified Corporate Body
-                    </span>
-                  </div>
-
+            <div className="w-full max-w-md bg-white border border-architecture-silver/20 shadow-md p-6 relative">
+              {/* Header inside Certificate Card */}
+              <div className="flex items-center justify-between pb-4 mb-4 border-b border-architecture-silver/15">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-architecture-gold" />
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-architecture-charcoal font-semibold">
+                    CAC Verified Corporate Body
+                  </span>
                 </div>
+                <span className="text-[10px] font-mono text-architecture-gold font-bold">
+                  RC 9743120
+                </span>
+              </div>
 
-                {/* Certificate Thumbnail with Hover Effect */}
+              {/* Certificate Image Frame */}
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className="relative w-full aspect-[1/1.35] bg-architecture-offwhite overflow-hidden cursor-pointer block group text-left focus:outline-none focus:ring-1 focus:ring-architecture-gold"
+                aria-label="Click to enlarge CAC certificate"
+              >
+                <img
+                  src={CacImage}
+                  alt="Official Certificate of Incorporation of JR DESIGN AND BUILD LTD, RC 9743120"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                  loading="lazy"
+                />
+
+                {/* Subtle Hover Action Overlay */}
+                <div className="absolute inset-0 bg-architecture-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4">
+                  <div className="w-12 h-12 bg-white text-architecture-charcoal flex items-center justify-center shadow-lg">
+                    <ZoomIn size={20} />
+                  </div>
+                  <span className="text-white font-display text-[10px] uppercase tracking-[0.2em] font-bold mt-3 bg-architecture-charcoal/90 px-3 py-1.5">
+                    Click to Enlarge
+                  </span>
+                </div>
+              </button>
+
+              {/* Card Footer Bar */}
+              <div className="mt-4 pt-3 border-t border-architecture-silver/15 flex items-center justify-between text-[11px]">
+                <span className="text-architecture-charcoal/60 font-sans">
+                  Federal Republic of Nigeria
+                </span>
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="relative w-full aspect-[1/1.35] bg-architecture-offwhite overflow-hidden cursor-pointer block group/img text-left focus:outline-none focus:ring-2 focus:ring-architecture-gold"
-                  aria-label="Enlarge CAC Registration Certificate"
+                  className="text-architecture-gold font-semibold uppercase tracking-wider flex items-center gap-1 hover:text-architecture-charcoal transition-colors cursor-pointer"
                 >
-                  <img
-                    src={CacImage}
-                    alt="Official Certificate of Incorporation for JR DESIGN AND BUILD LTD issued by Corporate Affairs Commission Nigeria, Registration Number 9743120"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
-                    loading="lazy"
-                  />
-
-                  {/* Subtle Gradient & Hover Overlay */}
-                  <div className="absolute inset-0 bg-architecture-charcoal/30 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
-                    <div className="w-12 h-12 bg-white/90 text-architecture-charcoal flex items-center justify-center shadow-lg transform translate-y-4 group-hover/img:translate-y-0 transition-transform duration-300">
-                      <ZoomIn className="w-6 h-6 text-architecture-charcoal" />
-                    </div>
-                    <span className="text-white font-display text-xs uppercase tracking-[0.2em] font-bold mt-4 bg-architecture-charcoal/80 px-3 py-1">
-                      Click to Enlarge Certificate
-                    </span>
-                  </div>
+                  Inspect Certificate <ZoomIn size={12} />
                 </button>
-
-                <figcaption className="mt-4 pt-3 border-t border-architecture-silver/15 flex items-center justify-between">
-                  <p className="text-[11px] text-architecture-charcoal/70 font-sans">
-                    Federal Republic of Nigeria • CAMA 2020
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setIsModalOpen(true)}
-                    className="text-[11px] uppercase tracking-wider font-semibold text-architecture-gold hover:text-architecture-charcoal transition-colors flex items-center gap-1 cursor-pointer"
-                  >
-                    Inspect Document <ZoomIn className="w-3 h-3" />
-                  </button>
-                </figcaption>
               </div>
-            </figure>
+            </div>
           </motion.div>
 
-          {/* Right Column: Key Credentials & Trust Points */}
+          {/* Right Column: Key Corporate Data & Trust Assurance */}
           <motion.div
-            initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 30 }}
+            initial={{ opacity: 0, x: shouldReduceMotion ? 0 : 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+            transition={{ duration: 0.6 }}
             className="lg:col-span-7 space-y-8"
           >
-            {/* Credentials Matrix */}
+            {/* Clean 4-Item Credential Matrix */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {credentials.map((cred, index) => (
-                <article
-                  key={index}
-                  className="bg-white p-6 border border-architecture-silver/15 shadow-sm hover:border-architecture-gold/40 transition-colors"
+              {credentials.map((cred, i) => (
+                <div
+                  key={i}
+                  className="p-5 bg-white border-l-2 border-architecture-gold border-t border-r border-b border-architecture-silver/15 shadow-xs"
                 >
-                  <div className="text-[10px] uppercase font-mono tracking-widest text-architecture-gold font-bold mb-1">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-architecture-charcoal/50 block mb-1">
                     {cred.label}
-                  </div>
-                  <div className="font-display text-base font-bold uppercase tracking-tight text-architecture-charcoal mb-1">
+                  </span>
+                  <span className="text-base font-bold font-display uppercase tracking-wider text-architecture-charcoal block">
                     {cred.value}
-                  </div>
-                  <p className="text-xs text-architecture-charcoal/60 leading-relaxed font-sans">
-                    {cred.description}
-                  </p>
-                </article>
+                  </span>
+                  <span className="text-[11px] text-architecture-charcoal/60 font-sans block mt-0.5">
+                    {cred.detail}
+                  </span>
+                </div>
               ))}
             </div>
 
             {/* Trust Assurance List */}
-            <div className="bg-white p-8 border border-architecture-silver/15 shadow-sm space-y-6">
-              <h3 className="text-xs font-mono uppercase tracking-[0.3em] text-architecture-charcoal/50 pb-2 border-b border-architecture-silver/15">
-                Why Corporate Registration Matters For Your Project
-              </h3>
-
-              <ul className="space-y-4">
-                {trustHighlights.map((item, index) => (
-                  <li key={index} className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-none bg-architecture-offwhite border border-architecture-silver/20 flex items-center justify-center">
-                      {item.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold uppercase tracking-wider text-architecture-charcoal font-display">
-                        {item.title}
-                      </h4>
-                      <p className="text-xs text-architecture-charcoal/65 leading-relaxed font-sans mt-0.5">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+            <div className="space-y-4 pt-2">
+              {trustHighlights.map((item, i) => (
+                <div key={i} className="flex items-start gap-4">
+                  <div className="w-8 h-8 rounded-none bg-white border border-architecture-silver/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold uppercase tracking-wider text-architecture-charcoal font-display">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-architecture-charcoal/65 leading-relaxed font-sans mt-0.5">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Direct Action Row */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            {/* Action Row */}
+            <div className="pt-4 flex flex-wrap items-center gap-6 border-t border-architecture-silver/15">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
-                className="btn-primary cursor-pointer flex items-center gap-2"
+                className="btn-primary cursor-pointer flex items-center gap-3"
               >
-                <span>View Full Certificate</span>
-                <ZoomIn className="w-4 h-4" />
+                <span>Inspect Official Document</span>
+                <ZoomIn size={14} />
               </button>
 
               <a
                 href="#contact"
-                className="text-xs uppercase tracking-[0.25em] font-display font-semibold text-architecture-charcoal hover:text-architecture-gold transition-colors py-4 px-2"
+                className="text-xs uppercase tracking-[0.25em] font-display font-semibold text-architecture-charcoal hover:text-architecture-gold transition-colors flex items-center gap-2"
               >
-                Inquire With Our Certified Team →
+                <span>Consult Our Certified Architects</span>
+                <ArrowRight size={14} />
               </a>
             </div>
           </motion.div>
@@ -263,7 +255,7 @@ const Certification: React.FC = () => {
         </div>
       </div>
 
-      {/* Lightbox Modal for High-Resolution Certificate Inspection */}
+      {/* Lightbox Modal */}
       <AnimatePresence>
         {isModalOpen && (
           <motion.div
@@ -271,57 +263,54 @@ const Certification: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsModalOpen(false)}
-            className="fixed inset-0 z-[200] bg-architecture-charcoal/90 backdrop-blur-md flex items-center justify-center p-4 md:p-8 select-none"
+            className="fixed inset-0 z-[200] bg-architecture-charcoal/95 backdrop-blur-md flex items-center justify-center p-4 md:p-8 select-none"
             role="dialog"
             aria-modal="true"
             aria-label="Certificate of Incorporation preview"
           >
-            {/* Modal Container */}
             <motion.div
               initial={{ scale: shouldReduceMotion ? 1 : 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: shouldReduceMotion ? 1 : 0.95, opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-3xl w-full max-h-[92vh] bg-white border border-architecture-silver/30 shadow-2xl flex flex-col overflow-hidden"
             >
-              {/* Modal Header */}
+              {/* Header */}
               <div className="flex items-center justify-between px-6 py-4 bg-architecture-charcoal text-white border-b border-white/10">
-                <div className="flex items-center gap-3">
-                  <div className="w-2 h-2 rounded-full bg-architecture-gold" />
-                  <div>
-                    <h3 className="text-xs font-display uppercase tracking-widest font-bold">
-                      Corporate Affairs Commission Certificate
-                    </h3>
-                    <p className="text-[10px] text-white/50 font-mono">
-                      JR DESIGN AND BUILD LTD • RC NO. 9743120
-                    </p>
-                  </div>
+                <div>
+                  <h3 className="text-xs font-display uppercase tracking-widest font-bold text-white">
+                    Certificate of Incorporation
+                  </h3>
+                  <p className="text-[10px] text-architecture-gold font-mono">
+                    JR DESIGN AND BUILD LTD • RC 9743120
+                  </p>
                 </div>
-
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="w-8 h-8 rounded-none border border-white/20 hover:border-architecture-gold hover:text-architecture-gold flex items-center justify-center text-white/70 transition-colors cursor-pointer"
-                  aria-label="Close certificate modal"
+                  className="w-8 h-8 border border-white/20 hover:border-architecture-gold hover:text-architecture-gold flex items-center justify-center text-white/70 transition-colors cursor-pointer"
+                  aria-label="Close modal"
                 >
-                  <X className="w-4 h-4" />
+                  <X size={16} />
                 </button>
               </div>
 
-              {/* Modal Image Display */}
+              {/* Certificate Image */}
               <div className="overflow-y-auto p-4 md:p-8 flex justify-center bg-architecture-offwhite">
                 <img
                   src={CacImage}
-                  alt="Certificate of Incorporation of JR DESIGN AND BUILD LTD issued by the Registrar-General of Corporate Affairs Commission"
-                  className="max-h-[75vh] w-auto object-contain shadow-md border border-architecture-silver/20"
+                  alt="Official Certificate of Incorporation of JR DESIGN AND BUILD LTD"
+                  className="max-h-[72vh] w-auto object-contain shadow-md"
                 />
               </div>
 
-              {/* Modal Footer */}
-              <div className="px-6 py-3 bg-white border-t border-architecture-silver/20 flex flex-wrap items-center justify-between text-[11px] text-architecture-charcoal/70">
-                <span>Tax ID Number (TIN): <strong>2622408158474</strong></span>
-                <span className="font-mono text-[10px] text-architecture-gold font-bold">OFFICIALLY VERIFIED</span>
+              {/* Footer */}
+              <div className="px-6 py-3 bg-white border-t border-architecture-silver/15 flex justify-between items-center text-[11px] text-architecture-charcoal/70">
+                <span>Tax Identification Number (TIN): <strong>2622408158474</strong></span>
+                <span className="font-mono text-[10px] text-architecture-gold font-bold uppercase">
+                  Statutory CAC Verified
+                </span>
               </div>
             </motion.div>
           </motion.div>

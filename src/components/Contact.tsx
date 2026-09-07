@@ -20,7 +20,7 @@ const Contact: React.FC = () => {
           {/* Contact Info Header */}
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4 mb-8">
-              <span className="text-architecture-gold font-display font-medium tracking-[0.5em] uppercase text-xs">03 / Connect</span>
+              <span className="text-architecture-gold font-display font-medium tracking-[0.5em] uppercase text-xs">04 / Connect</span>
               <div className="w-12 h-[1px] bg-architecture-gold/30" />
             </div>
             <h2 className="text-5xl md:text-[5.5rem] leading-[0.9] font-black uppercase tracking-tighter mb-16">
@@ -76,7 +76,7 @@ const Contact: React.FC = () => {
               >
                 {/* FormSubmit hidden config fields */}
                 <input type="hidden" name="_subject" value="New Project Enquiry — JR Design and Build" />
-                <input type="hidden" name="_next" value={window.location.href} />
+                <input type="hidden" name="_next" value={typeof window !== 'undefined' ? window.location.href : ''} />
                 <input type="hidden" name="_captcha" value="false" />
                 {/* Honeypot anti-spam field */}
                 <input type="text" name="_honey" style={{ display: 'none' }} />

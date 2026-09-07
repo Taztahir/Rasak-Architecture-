@@ -9,13 +9,13 @@ import Certification from './components/Certification';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
-import CustomCursor from './components/CustomCursor';
+// import CustomCursor from './components/CustomCursor';
 import WhatsAppButton from './components/WhatsAppButton';
 
 const App: React.FC = () => {
   return (
     <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
-      <CustomCursor />
+      {/* <CustomCursor /> */}
       <div className="relative overflow-x-hidden">
         <Navbar />
         <main>
