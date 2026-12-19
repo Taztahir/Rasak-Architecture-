@@ -26,9 +26,26 @@
 :root {
   --background: #FFFFFF;
   --foreground: #1A1A1A;
+  --foreground-muted: rgba(26, 26, 26, 0.65);
   --primary: #C5A059;
   --secondary: #A0A0A0;
   --accent: #F9F6EE;
+  --surface-warm: #F4F1EC;
+  --surface-card: #FFFFFF;
+  --border-subtle: rgba(26, 26, 26, 0.08);
+  --nav-bg: #FFFFFF;
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.92);
+  --nav-border: rgba(26, 26, 26, 0.08);
+  --nav-cta-bg: #1A1A1A;
+  --nav-cta-text: #FFFFFF;
+  --hero-bg: #1A1A1A;
+  --hero-text: #FFFFFF;
+  --hero-text-muted: rgba(255, 255, 255, 0.85);
+  --hero-pill-bg: #FFFFFF;
+  --hero-pill-text: #1A1A1A;
+  --hero-glass-bg: rgba(255, 255, 255, 0.14);
+  --hero-glass-bg-hover: rgba(255, 255, 255, 0.24);
+  --hero-glass-border: rgba(255, 255, 255, 0.24);
   --grid-size: 8px;
 }
 

@@ -1,52 +1,66 @@
 import React, { useRef, useEffect } from 'react';
-import { useInView } from 'framer-motion';
+import { useInView, useReducedMotion } from 'framer-motion';
 import VideoAsset from '../assets/Video.mp4';
 
 const VideoShowcase: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const isInView = useInView(videoRef, { margin: "-20%", once: false });
+  const isInView = useInView(videoRef, { margin: '-20%', once: false });
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (videoRef.current) {
-      if (isInView) {
-        videoRef.current.play().catch(e => console.log("Video autoplay blocked:", e));
-      } else {
-        videoRef.current.pause();
-      }
+    if (!videoRef.current) return;
+    if (shouldReduceMotion) {
+      videoRef.current.pause();
+      return;
     }
-  }, [isInView]);
+    if (isInView) {
+      videoRef.current.play().catch(() => {});
+    } else {
+      videoRef.current.pause();
+    }
+  }, [isInView, shouldReduceMotion]);
 
   return (
-    <section className="relative w-full h-[55vh] md:h-[75vh] overflow-hidden bg-architecture-charcoal" aria-label="Cinematic Video Showcase">
-      <video
-        ref={videoRef}
-        className="w-full h-full object-cover opacity-75"
-        muted
-        loop
-        playsInline
-        src={VideoAsset}
-      />
+    <section
+      className="bg-[var(--background)] py-48 md:py-64"
+      aria-label="Precision Execution Video Showcase"
+    >
+      <div className="max-w-[1440px] mx-auto px-16 md:px-24">
+        <div className="relative w-full h-[420px] md:h-[560px] rounded-[24px] overflow-hidden bg-[var(--hero-bg)]">
+          <video
+            ref={videoRef}
+            className="w-full h-full object-cover opacity-85"
+            muted
+            loop
+            playsInline
+            src={VideoAsset}
+          />
 
-      {/* Cinematic Gradient Overlays for seamless section blend */}
-      <div className="absolute inset-0 bg-gradient-to-b from-architecture-charcoal/70 via-architecture-charcoal/30 to-architecture-charcoal/70 pointer-events-none" />
+          {/* Subtle gradient scrims for text legibility */}
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/15 pointer-events-none"
+            aria-hidden="true"
+          />
 
-      {/* Architectural Typography Overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center pointer-events-none z-10">
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-8 h-[1px] bg-architecture-gold" />
-          <span className="text-architecture-gold font-display font-medium tracking-[0.4em] uppercase text-xs">
-            Excellence In Execution
-          </span>
-          <div className="w-8 h-[1px] bg-architecture-gold" />
+          {/* Bottom-Left Editorial Overlay */}
+          <div className="absolute bottom-24 left-24 right-24 sm:bottom-40 sm:left-40 sm:right-40 z-10 max-w-xl">
+            <div className="flex items-center gap-8 mb-12">
+              <span className="w-2 h-2 rounded-full bg-[var(--primary)]" aria-hidden="true" />
+              <span className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--hero-text-muted)]">
+                Precision Execution
+              </span>
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[var(--hero-text)] mb-12">
+              Every Detail Matters.
+            </h2>
+
+            <p className="text-sm sm:text-base text-[var(--hero-text-muted)] leading-relaxed">
+              From the first architectural sketch to the final structural handover, we believe the
+              smallest details create the biggest difference.
+            </p>
+          </div>
         </div>
-
-        <h2 className="text-white text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-tighter drop-shadow-2xl">
-          JR Design and Build
-        </h2>
-
-        <p className="text-white/70 text-xs sm:text-sm uppercase tracking-[0.3em] font-sans font-medium mt-3 max-w-md">
-          Precision Architecture • Master Construction
-        </p>
       </div>
     </section>
   );

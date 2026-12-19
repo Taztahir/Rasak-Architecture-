@@ -21,9 +21,9 @@ const App: React.FC = () => {
         <main>
           <Hero />
           <Services />
-          <VideoShowcase />
           <Portfolio />
           <Certification />
+          <VideoShowcase />
           <Contact />
         </main>
         <Footer />
