@@ -33,7 +33,7 @@ const Contact: React.FC = () => {
       className="bg-[var(--background)] py-56 md:py-72"
       aria-label="Contact and Project Inquiry"
     >
-      <div className="max-w-[1440px] mx-auto px-16 md:px-24 space-y-48">
+      <div className="max-w-7xl mx-auto px-16 md:px-24 space-y-48">
         {/* Rounded Dark CTA Banner */}
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}

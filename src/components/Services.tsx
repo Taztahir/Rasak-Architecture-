@@ -1,15 +1,9 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Layout, FileText, PenTool, HardHat } from 'lucide-react';
 import ServiceImage1 from '../assets/Image21.jpeg';
 import AboutImage from '../assets/RENDER2.jpeg';
-
-const stats = [
-  { value: '120+', label: 'Projects Completed' },
-  { value: '85+', label: 'Satisfied Clients' },
-  { value: '12+', label: 'Years of Experience' },
-  { value: '100%', label: 'CAC & Title Compliant' },
-];
 
 const studioHighlights = [
   { label: 'Architecture & interior design', value: 'End-to-End' },
@@ -60,42 +54,9 @@ const Services: React.FC = () => {
 
   return (
     <>
-      {/* Studio in Numbers + About Section */}
-      <section className="bg-[var(--background)] py-48 md:py-64" aria-label="Studio Overview">
-        <div className="max-w-[1440px] mx-auto px-16 md:px-24 space-y-64">
-          {/* Studio in Numbers */}
-          <div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-16 mb-32">
-              <div className="flex items-center gap-8">
-                <span className="w-2 h-2 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-                <span className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--foreground-muted)]">
-                  Studio in Numbers
-                </span>
-              </div>
-              <p className="text-sm md:text-base text-[var(--foreground-muted)] max-w-xl leading-relaxed">
-                For more than twelve years, we have shaped homes, workspaces, and land
-                developments across Lagos and beyond—bringing people closer to spaces they love.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-16">
-              {stats.map((stat) => (
-                <motion.div
-                  key={stat.label}
-                  {...fadeUp}
-                  className="bg-[var(--surface-warm)] rounded-[16px] p-24 md:p-32 flex flex-col justify-between min-h-[128px]"
-                >
-                  <span className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-[var(--foreground)]">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs text-[var(--foreground-muted)] mt-16">
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
+      {/* About Section */}
+      <section className="bg-[var(--background)] py-48 md:py-64" aria-label="About the Studio">
+        <div className="max-w-7xl mx-auto px-16 md:px-24">
           {/* About the Studio Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-32 lg:gap-48 items-center">
             <motion.div {...fadeUp} className="lg:col-span-5">
@@ -153,13 +114,13 @@ const Services: React.FC = () => {
                 ))}
               </div>
 
-              <a
-                href="#portfolio"
+              <Link
+                to="/projects"
                 className="inline-flex items-center gap-8 rounded-full bg-[var(--nav-cta-bg)] text-[var(--nav-cta-text)] px-24 py-[12px] text-sm font-medium hover:bg-[var(--primary)] transition-colors duration-300"
               >
                 <span>Discover Our Work</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-              </a>
+              </Link>
             </motion.div>
           </div>
         </div>
@@ -171,7 +132,7 @@ const Services: React.FC = () => {
         className="bg-[var(--surface-warm)] py-56 md:py-72"
         aria-label="Our Services"
       >
-        <div className="max-w-[1440px] mx-auto px-16 md:px-24">
+        <div className="max-w-7xl mx-auto px-16 md:px-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-32 lg:gap-48 items-start">
             {/* Left Sticky Intro */}
             <motion.div {...fadeUp} className="lg:col-span-5 lg:sticky lg:top-96">
@@ -193,13 +154,13 @@ const Services: React.FC = () => {
                 construction services tailored to transform your vision into structural reality.
               </p>
 
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-8 rounded-full bg-[var(--nav-cta-bg)] text-[var(--nav-cta-text)] px-24 py-[12px] text-sm font-medium hover:bg-[var(--primary)] transition-colors duration-300"
               >
                 <span>Start a Consultation</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-              </a>
+              </Link>
 
               <div className="hidden lg:block mt-32 rounded-[16px] overflow-hidden aspect-[16/10] bg-[var(--background)]">
                 <img

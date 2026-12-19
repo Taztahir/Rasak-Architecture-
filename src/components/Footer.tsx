@@ -1,5 +1,6 @@
 import React from 'react';
-import Logo from '../assets/Logo2.PNG';
+import { Link } from 'react-router-dom';
+import Logo from '../assets/Logo-main.png';
 
 const socialLinks = [
   {
@@ -19,23 +20,21 @@ const socialLinks = [
 const Footer: React.FC = () => {
   return (
     <footer className="bg-[var(--surface-warm)] text-[var(--foreground)] pt-56 pb-24 border-t border-[var(--border-subtle)] overflow-hidden">
-      <div className="max-w-[1440px] mx-auto px-16 md:px-24">
+      <div className="max-w-7xl mx-auto px-16 md:px-24">
         {/* Top 5-Column Directory */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-32 pb-48">
           {/* Brand Summary */}
           <div className="lg:col-span-4 space-y-16">
-            <a href="#home" className="inline-flex items-center gap-8">
-              <div className="w-32 h-32 rounded-lg bg-[var(--foreground)] flex items-center justify-center p-1 overflow-hidden">
-                <img
-                  src={Logo}
-                  alt="JR Design & Build Logo"
-                  className="w-full h-full object-contain brightness-0 invert"
-                />
-              </div>
+            <Link to="/" className="inline-flex items-center gap-8">
+              <img
+                src={Logo}
+                alt="JR Design and Build Construction"
+                className="h-[48px] w-auto object-contain"
+              />
               <span className="font-display text-sm font-bold tracking-[0.14em] uppercase">
                 JRDESIGNANDBUILD
               </span>
-            </a>
+            </Link>
 
             <h3 className="font-display text-xl font-medium text-[var(--foreground)]">
               Spaces Designed to Inspire.
@@ -52,32 +51,32 @@ const Footer: React.FC = () => {
             <h4 className="text-xs font-semibold text-[var(--foreground)] mb-16">Navigation</h4>
             <ul className="space-y-8 text-xs text-[var(--foreground-muted)] list-none p-0 m-0">
               <li>
-                <a href="#home" className="hover:text-[var(--foreground)] transition-colors">
+                <Link to="/" className="hover:text-[var(--foreground)] transition-colors">
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="hover:text-[var(--foreground)] transition-colors">
+                <Link to="/#services" className="hover:text-[var(--foreground)] transition-colors">
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#portfolio" className="hover:text-[var(--foreground)] transition-colors">
-                  Portfolio
-                </a>
+                <Link to="/projects" className="hover:text-[var(--foreground)] transition-colors">
+                  Projects
+                </Link>
               </li>
               <li>
-                <a
-                  href="#certification"
+                <Link
+                  to="/#certification"
                   className="hover:text-[var(--foreground)] transition-colors"
                 >
                   Accreditation
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#contact" className="hover:text-[var(--foreground)] transition-colors">
+                <Link to="/contact" className="hover:text-[var(--foreground)] transition-colors">
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -149,9 +148,9 @@ const Footer: React.FC = () => {
         <div className="pt-24 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row justify-between items-center gap-16 text-[11px] text-[var(--foreground-muted)]">
           <p>© 2026 JR Design and Build Ltd. All Rights Reserved.</p>
           <div className="flex items-center gap-16">
-            <a href="#certification" className="hover:text-[var(--foreground)] transition-colors">
+            <Link to="/#certification" className="hover:text-[var(--foreground)] transition-colors">
               CAC Verified • RC 9743120
-            </a>
+            </Link>
           </div>
         </div>
       </div>

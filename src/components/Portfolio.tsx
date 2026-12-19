@@ -1,131 +1,8 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X, Play, ArrowUpRight } from 'lucide-react';
-
-import PortfolioImage from '../assets/Image1.jpeg';
-import PortfolioImage2 from '../assets/Image2.jpeg';
-import PortfolioImage3 from '../assets/Image3.jpeg';
-import PortfolioImage4 from '../assets/Image4.jpeg';
-import PortfolioImage5 from '../assets/Image5.jpeg';
-import PortfolioImage6 from '../assets/Image6.jpeg';
-import PortfolioImage7 from '../assets/Image7.jpeg';
-import PortfolioImage8 from '../assets/Image8.jpeg';
-import DocumentationImage from '../assets/Documentation1.jpeg';
-import DocumentationImage2 from '../assets/Documentation2.jpeg';
-import DocumentationImage3 from '../assets/Documentation3.jpeg';
-import ExteriorImage from '../assets/RENDER1.jpeg';
-import ExteriorImage2 from '../assets/RENDER2.jpeg';
-import ExteriorImage3 from '../assets/RENDER3.jpeg';
-import P4Image2 from '../assets/Site.jpeg';
-import P4Image3 from '../assets/Site2.jpeg';
-import ProjectVideo4 from '../assets/Videoatsite.mp4';
-import ProjectVideo6 from '../assets/Videoatwork.mp4';
-import Video4Thumbnail from '../assets/VideoThumbnail.jpeg';
-import Video6Thumbnail from '../assets/VideoThumbnail2.jpeg';
-
-interface GalleryItem {
-  src: string;
-  type: 'image' | 'video';
-}
-
-interface Project {
-  id: number;
-  title: string;
-  category: string;
-  location: string;
-  summary: string;
-  cover: string;
-  gallery: GalleryItem[];
-}
-
-const projects: Project[] = [
-  {
-    id: 1,
-    title: 'Contemporary Residence',
-    category: 'Interior Architecture',
-    location: 'Lagos, Nigeria',
-    summary:
-      'A calm, contemporary home defined by warm natural textures, bespoke joinery, and functional architectural details.',
-    cover: PortfolioImage,
-    gallery: [
-      { src: PortfolioImage, type: 'image' },
-      { src: PortfolioImage2, type: 'image' },
-      { src: PortfolioImage3, type: 'image' },
-      { src: PortfolioImage4, type: 'image' },
-    ],
-  },
-  {
-    id: 2,
-    title: 'Minimalist Living Space',
-    category: 'Residential Interior',
-    location: 'Lekki, Lagos',
-    summary:
-      'A bright, open-plan living space balancing clean spatial proportions, custom lighting, and tactile natural finishes.',
-    cover: PortfolioImage5,
-    gallery: [
-      { src: PortfolioImage5, type: 'image' },
-      { src: PortfolioImage6, type: 'image' },
-      { src: PortfolioImage7, type: 'image' },
-      { src: PortfolioImage8, type: 'image' },
-    ],
-  },
-  {
-    id: 3,
-    title: 'Land Title & Survey Plans',
-    category: 'Land Documentation',
-    location: 'Lagos State',
-    summary:
-      'Comprehensive survey verification, Certificate of Occupancy processing, and statutory regulatory approvals.',
-    cover: DocumentationImage,
-    gallery: [
-      { src: DocumentationImage, type: 'image' },
-      { src: DocumentationImage2, type: 'image' },
-      { src: DocumentationImage3, type: 'image' },
-    ],
-  },
-  {
-    id: 4,
-    title: 'Site Preparation & Construction',
-    category: 'On-Site Execution',
-    location: 'Lagos, Nigeria',
-    summary:
-      'Full site mobilization, foundation engineering, and supervised structural implementation from ground-up.',
-    cover: Video4Thumbnail,
-    gallery: [
-      { src: Video4Thumbnail, type: 'image' },
-      { src: P4Image2, type: 'image' },
-      { src: P4Image3, type: 'image' },
-      { src: ProjectVideo4, type: 'video' },
-    ],
-  },
-  {
-    id: 5,
-    title: 'Modern Villa Visualization',
-    category: 'Architectural 3D Render',
-    location: 'Residential Concept',
-    summary:
-      'Photorealistic architectural visualization detailing exterior massing, glazing, and landscape integration.',
-    cover: ExteriorImage,
-    gallery: [
-      { src: ExteriorImage, type: 'image' },
-      { src: ExteriorImage2, type: 'image' },
-      { src: ExteriorImage3, type: 'image' },
-    ],
-  },
-  {
-    id: 6,
-    title: 'Structural Implementation',
-    category: 'Construction Management',
-    location: 'Lagos, Nigeria',
-    summary:
-      'On-site engineering oversight ensuring structural precision, material quality, and timely project delivery.',
-    cover: Video6Thumbnail,
-    gallery: [
-      { src: Video6Thumbnail, type: 'image' },
-      { src: ProjectVideo6, type: 'video' },
-    ],
-  },
-];
+import { projects, type Project } from '../data/projects';
 
 const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({
   project,
@@ -251,17 +128,30 @@ const ProjectModal: React.FC<{ project: Project; onClose: () => void }> = ({
   );
 };
 
-const Portfolio: React.FC = () => {
+interface PortfolioProps {
+  limit?: number;
+  showHeaderAction?: boolean;
+  isStandalonePage?: boolean;
+}
+
+const Portfolio: React.FC<PortfolioProps> = ({
+  limit,
+  showHeaderAction = true,
+  isStandalonePage = false,
+}) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const visibleProjects = limit ? projects.slice(0, limit) : projects;
 
   return (
     <section
       id="portfolio"
-      className="bg-[var(--background)] py-56 md:py-72"
+      className={`bg-[var(--background)] ${
+        isStandalonePage ? 'pt-[112px] md:pt-[128px] pb-56 md:pb-72' : 'py-56 md:py-72'
+      }`}
       aria-label="Selected Work"
     >
-      <div className="max-w-[1440px] mx-auto px-16 md:px-24">
+      <div className="max-w-7xl mx-auto px-16 md:px-24">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-24 mb-40">
           <div className="max-w-xl">
@@ -272,30 +162,49 @@ const Portfolio: React.FC = () => {
               </span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-[var(--foreground)] mb-16">
-              Spaces That Tell
-              <br />
-              Their Own Stories.
-            </h2>
+            {isStandalonePage ? (
+              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight leading-[1.08] text-[var(--foreground)]">
+                Spaces That Tell
+                <br />
+                Their Own Stories.
+              </h1>
+            ) : (
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.1] text-[var(--foreground)] mb-16">
+                Spaces That Tell
+                <br />
+                Their Own Stories.
+              </h2>
+            )}
 
-            <p className="text-sm md:text-base text-[var(--foreground-muted)] leading-relaxed">
-              Explore a collection of our recent projects, where thoughtful design meets
-              practical living and structural precision.
-            </p>
+            {!isStandalonePage && (
+              <p className="text-sm md:text-base text-[var(--foreground-muted)] leading-relaxed">
+                Explore a collection of our recent projects, where thoughtful design meets
+                practical living and structural precision.
+              </p>
+            )}
           </div>
 
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-warm)] px-24 py-[10px] text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors self-start md:self-end shrink-0"
-          >
-            <span>Request Full Portfolio</span>
-            <ArrowUpRight size={16} />
-          </a>
+          {isStandalonePage ? (
+            <p className="text-sm md:text-base text-[var(--foreground-muted)] leading-relaxed max-w-sm">
+              A collection of homes, commercial spaces, and structural builds shaped by thoughtful
+              architecture, honest materials, and the people who live in them.
+            </p>
+          ) : (
+            showHeaderAction && (
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-8 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-warm)] px-24 py-[10px] text-sm font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors self-start md:self-end shrink-0"
+              >
+                <span>View All Projects</span>
+                <ArrowUpRight size={16} />
+              </Link>
+            )
+          )}
         </div>
 
         {/* 2-Column Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-24 lg:gap-32">
-          {projects.map((project) => {
+          {visibleProjects.map((project) => {
             const hasVideo = project.gallery.some((item) => item.type === 'video');
             return (
               <motion.article
@@ -321,7 +230,6 @@ const Portfolio: React.FC = () => {
                     <span>{project.category}</span>
                   </div>
 
-                  {/* Video indicator if gallery includes video */}
                   {hasVideo && (
                     <div className="absolute top-16 right-16 w-32 h-32 rounded-full bg-black/60 backdrop-blur-md text-white flex items-center justify-center">
                       <Play size={14} className="ml-0.5" />

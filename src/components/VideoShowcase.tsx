@@ -25,7 +25,7 @@ const VideoShowcase: React.FC = () => {
       className="bg-[var(--background)] py-48 md:py-64"
       aria-label="Precision Execution Video Showcase"
     >
-      <div className="max-w-[1440px] mx-auto px-16 md:px-24">
+      <div className="max-w-7xl mx-auto px-16 md:px-24">
         <div className="relative w-full h-[420px] md:h-[560px] rounded-[24px] overflow-hidden bg-[var(--hero-bg)]">
           <video
             ref={videoRef}

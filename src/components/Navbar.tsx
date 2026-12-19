@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import Logo from '../assets/Logo2.PNG';
+import Logo from '../assets/Logo-main.png';
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,7 +18,6 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? 'hidden' : 'unset';
     return () => {
@@ -25,12 +26,18 @@ const Navbar: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'Portfolio', href: '#portfolio' },
-    { name: 'Accreditation', href: '#certification' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', to: '/' },
+    { name: 'Services', to: '/#services' },
+    { name: 'Projects', to: '/projects' },
+    { name: 'Accreditation', to: '/#certification' },
+    { name: 'Contact', to: '/contact' },
   ];
+
+  const isActive = (to: string) => {
+    if (to === '/') return pathname === '/' && !hash;
+    if (to.startsWith('/#')) return pathname === '/' && hash === to.slice(1);
+    return pathname === to;
+  };
 
   const menuVariants = {
     closed: {
@@ -77,39 +84,41 @@ const Navbar: React.FC = () => {
           className="max-w-[1440px] mx-auto px-16 md:px-24 h-[72px] flex items-center justify-between gap-24"
         >
           {/* Brand Logo */}
-          <a
-            href="#home"
-            className="flex items-center gap-8 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] rounded-lg"
+          <Link
+            to="/"
+            className="flex items-center gap-8 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] rounded-lg shrink-0"
           >
-            <div className="w-32 h-32 rounded-lg bg-[var(--foreground)] flex items-center justify-center p-1 overflow-hidden shrink-0">
-              <img
-                src={Logo}
-                alt="JR Design & Build Logo"
-                className="w-full h-full object-contain brightness-0 invert"
-              />
-            </div>
+            <img
+              src={Logo}
+              alt="JR Design and Build Construction"
+              className="h-[40px] md:h-[44px] w-auto object-contain"
+            />
             <span className="font-display text-sm md:text-base font-bold tracking-[0.14em] uppercase text-[var(--foreground)]">
               JRDESIGNANDBUILD
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation & CTA */}
-          <div className="hidden md:flex items-center gap-24 lg:gap-32">
+          <div className="hidden lg:flex items-center gap-24 lg:gap-32">
             <ul className="flex items-center gap-24 lg:gap-32 list-none m-0 p-0">
               {navItems.map((item) => (
                 <li key={item.name}>
-                  <a
-                    href={item.href}
-                    className="text-sm font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)] transition-colors duration-200 whitespace-nowrap"
+                  <Link
+                    to={item.to}
+                    className={`text-sm transition-colors duration-200 whitespace-nowrap ${
+                      isActive(item.to)
+                        ? 'font-semibold text-[var(--foreground)]'
+                        : 'font-medium text-[var(--foreground-muted)] hover:text-[var(--foreground)]'
+                    }`}
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
 
-            <a
-              href="#contact"
+            <Link
+              to="/contact"
               className="inline-flex items-center gap-8 rounded-full bg-[var(--nav-cta-bg)] text-[var(--nav-cta-text)] px-24 py-[10px] text-sm font-medium hover:bg-[var(--primary)] transition-colors duration-300 shrink-0"
             >
               <span>Start a Project</span>
@@ -117,13 +126,13 @@ const Navbar: React.FC = () => {
                 className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] group-hover:bg-white transition-colors"
                 aria-hidden="true"
               />
-            </a>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className="md:hidden relative z-[60] w-40 h-40 rounded-full bg-[var(--surface-warm)] flex items-center justify-center text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
+            className="lg:hidden relative z-[60] w-40 h-40 rounded-full bg-[var(--surface-warm)] flex items-center justify-center text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMobileMenuOpen}
@@ -143,7 +152,7 @@ const Navbar: React.FC = () => {
               animate="open"
               exit="closed"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/25 backdrop-blur-sm z-[51] md:hidden"
+              className="fixed inset-0 bg-black/25 backdrop-blur-sm z-[51] lg:hidden"
             />
 
             <motion.aside
@@ -152,7 +161,7 @@ const Navbar: React.FC = () => {
               initial="closed"
               animate="open"
               exit="closed"
-              className="fixed top-0 right-0 h-full w-[82%] max-w-[380px] bg-[var(--nav-bg)] z-[55] md:hidden shadow-2xl flex flex-col p-32"
+              className="fixed top-0 right-0 h-full w-[82%] max-w-[380px] bg-[var(--nav-bg)] z-[55] lg:hidden shadow-2xl flex flex-col p-32"
             >
               <div className="mt-48 mb-32">
                 <div className="w-12 h-[2px] bg-[var(--primary)] mb-8" />
@@ -164,29 +173,29 @@ const Navbar: React.FC = () => {
               <ul className="flex flex-col space-y-16 list-none p-0 m-0">
                 {navItems.map((item) => (
                   <motion.li key={item.name} variants={itemVariants}>
-                    <a
-                      href={item.href}
+                    <Link
+                      to={item.to}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="flex items-center justify-between py-8 text-xl font-display font-semibold text-[var(--foreground)] hover:text-[var(--primary)] transition-colors"
                     >
                       <span>{item.name}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] opacity-60" />
-                    </a>
+                    </Link>
                   </motion.li>
                 ))}
               </ul>
 
               <motion.div variants={itemVariants} className="mt-auto pt-24">
-                <a
-                  href="#contact"
+                <Link
+                  to="/contact"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="w-full inline-flex items-center justify-center gap-8 rounded-full bg-[var(--nav-cta-bg)] text-[var(--nav-cta-text)] px-24 py-16 text-sm font-medium hover:bg-[var(--primary)] transition-colors"
                 >
                   <span>Start a Project</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-                </a>
+                </Link>
                 <div className="mt-24 flex justify-between items-center text-[11px] uppercase tracking-widest text-[var(--foreground-muted)]">
-                  <span>Architecture & Design</span>
+                  <span>Architecture &amp; Design</span>
                   <span>Lagos, NG</span>
                 </div>
               </motion.div>

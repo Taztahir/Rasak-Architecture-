@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import HeroImage1 from '../assets/RENDER1.jpeg';
 import HeroImage2 from '../assets/RENDER3.jpeg';
@@ -116,8 +117,8 @@ const Hero: React.FC = () => {
               </p>
 
               <div className="flex flex-wrap items-center gap-16">
-                <a
-                  href="#portfolio"
+                <Link
+                  to="/projects"
                   className="inline-flex items-center gap-8 rounded-full bg-[var(--hero-pill-bg)] text-[var(--hero-pill-text)] px-24 py-[12px] text-sm font-medium hover:bg-[var(--primary)] hover:text-white transition-colors duration-300"
                 >
                   <span>Explore Our Work</span>
@@ -125,10 +126,10 @@ const Hero: React.FC = () => {
                     className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
 
-                <a
-                  href="#contact"
+                <Link
+                  to="/contact"
                   className="inline-flex items-center gap-8 rounded-full bg-[var(--hero-glass-bg)] backdrop-blur-md border border-[var(--hero-glass-border)] text-[var(--hero-text)] px-24 py-[12px] text-sm font-medium hover:bg-[var(--hero-glass-bg-hover)] transition-colors duration-300"
                 >
                   <span>Get In Touch</span>
@@ -136,7 +137,7 @@ const Hero: React.FC = () => {
                     className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]"
                     aria-hidden="true"
                   />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

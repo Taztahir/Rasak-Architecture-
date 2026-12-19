@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ShieldCheck, ZoomIn, X, FileCheck, Award } from 'lucide-react';
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ShieldCheck, FileCheck, Award } from 'lucide-react';
 import CacImage from '../assets/Cac.png';
 
 const credentials = [
@@ -35,24 +35,7 @@ const trustHighlights = [
 ];
 
 const Certification: React.FC = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsModalOpen(false);
-    };
-    if (isModalOpen) {
-      window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'unset';
-    };
-  }, [isModalOpen]);
 
   return (
     <section
@@ -60,7 +43,7 @@ const Certification: React.FC = () => {
       className="bg-[var(--surface-warm)] py-56 md:py-72"
       aria-label="Accreditation and Legal Certification"
     >
-      <div className="max-w-[1440px] mx-auto px-16 md:px-24">
+      <div className="max-w-7xl mx-auto px-16 md:px-24">
         {/* Centered Header */}
         <div className="text-center max-w-2xl mx-auto mb-48">
           <div className="inline-flex items-center gap-8 mb-16">
@@ -117,27 +100,14 @@ const Certification: React.FC = () => {
         {/* CAC Certificate & Statutory Credentials Card */}
         <div className="bg-[var(--surface-card)] rounded-[24px] p-24 md:p-40 border border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-32 items-center">
           <div className="lg:col-span-5">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="relative w-full max-w-sm mx-auto block rounded-[16px] overflow-hidden aspect-[1/1.3] bg-[var(--surface-warm)] group cursor-pointer border border-[var(--border-subtle)]"
-              aria-label="Enlarge CAC Certificate of Incorporation"
-            >
+            <div className="relative w-full max-w-sm mx-auto rounded-[16px] overflow-hidden aspect-[1/1.3] bg-[var(--surface-warm)] border border-[var(--border-subtle)]">
               <img
                 src={CacImage}
                 alt="Official Certificate of Incorporation of JR DESIGN AND BUILD LTD, RC 9743120"
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                className="w-full h-full object-cover"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center gap-8">
-                <div className="w-40 h-40 rounded-full bg-white text-[var(--foreground)] flex items-center justify-center shadow-lg">
-                  <ZoomIn size={18} />
-                </div>
-                <span className="text-xs font-medium text-white bg-black/75 px-16 py-8 rounded-full">
-                  View Full Certificate
-                </span>
-              </div>
-            </button>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -157,7 +127,7 @@ const Certification: React.FC = () => {
               backed by our verified corporate registration.
             </p>
 
-            <div className="border-t border-[var(--border-subtle)] mb-24">
+            <div className="border-t border-[var(--border-subtle)]">
               {credentials.map((cred) => (
                 <div
                   key={cred.label}
@@ -170,65 +140,9 @@ const Certification: React.FC = () => {
                 </div>
               ))}
             </div>
-
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-8 rounded-full bg-[var(--nav-cta-bg)] text-[var(--nav-cta-text)] px-24 py-[12px] text-sm font-medium hover:bg-[var(--primary)] transition-colors duration-300 cursor-pointer"
-            >
-              <span>Inspect Official Certificate</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-            </button>
           </div>
         </div>
       </div>
-
-      {/* Enlarged Certificate Modal */}
-      <AnimatePresence>
-        {isModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsModalOpen(false)}
-            className="fixed inset-0 z-[200] bg-black/90 backdrop-blur-md flex items-center justify-center p-16 md:p-32"
-            role="dialog"
-            aria-modal="true"
-            aria-label="CAC Certificate of Incorporation"
-          >
-            <div
-              className="relative max-w-3xl w-full bg-white rounded-[20px] p-16 md:p-24 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between pb-12 mb-16 border-b border-[var(--border-subtle)]">
-                <div>
-                  <span className="text-xs uppercase tracking-widest text-[var(--primary)] font-semibold">
-                    RC 9743120
-                  </span>
-                  <h4 className="font-display text-base font-bold text-[var(--foreground)]">
-                    JR DESIGN AND BUILD LTD — Certificate of Incorporation
-                  </h4>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="w-32 h-32 rounded-full border border-[var(--border-subtle)] flex items-center justify-center text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer"
-                  aria-label="Close certificate preview"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-              <div className="max-h-[75vh] overflow-auto rounded-[12px] bg-[var(--surface-warm)]">
-                <img
-                  src={CacImage}
-                  alt="CAC Certificate of Incorporation"
-                  className="w-full h-auto object-contain"
-                />
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };
